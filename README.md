@@ -2,7 +2,7 @@
 
 Cette application utilise l'apprentissage automatique (**Machine Learning**) pour estimer les scores électoraux par bloc politique à l'échelle des **zones IRIS** (la maille géographique la plus fine de l'INSEE, environ 2 000 habitants).
 
-🔗 **Lien de l'application :** [http://37.59.98.254/prediction-iris/](http://37.59.98.254/prediction-iris/)
+🔗 **Lien de l'application :** http://37.59.98.254/prediction-iris/
 
 ---
 
@@ -24,19 +24,16 @@ L'application permet ainsi de visualiser les forces politiques locales là où l
 ### 2. Algorithme & Pipeline
 Le moteur de prédiction repose sur une architecture **XGBoost Regressor** intégrée dans un pipeline Scikit-Learn :
 * **Prétraitement :** Imputation des valeurs manquantes et normalisation des données.
-* **Modélisation :** Quatre modèles distincts (un par bloc politique : Gauche, Centre, Droite, Extrême Droite).
+* **Modélisation :** Quatre modèles distincts (un par bloc politique).
 * **Post-traitement :** Normalisation à 100 % des scores prédits pour garantir la cohérence statistique par zone.
-
-### 3. Regroupements Politiques
-Les candidats ont été regroupés en 4 blocs pour assurer une meilleure robustesse statistique et une lisibilité accrue des tendances géographiques.
 
 ---
 
 ## 🔍 Évaluation du modèle
 
 La performance de l'application est évaluée via une **validation croisée (5-fold)**. Pour chaque bloc, l'application affiche en temps réel :
-* **Le $R^2$ :** Indique la capacité du modèle à expliquer le vote par la sociologie.
-* **La MAE (Mean Absolute Error) :** Mesure l'erreur moyenne de prédiction en points de pourcentage.
+* **Le $R^2$ :** Capacité du modèle à expliquer le vote par la sociologie.
+* **La MAE (Mean Absolute Error) :** Erreur moyenne de prédiction en points de pourcentage.
 
 ---
 
